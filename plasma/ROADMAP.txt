@@ -1,0 +1,21 @@
+- Bug fixes
+    - [ ] fix: add redirection on Creat Post
+    - [ ] fix: main-view height issue
+    - [ ] fix: vertial side white background issue
+    - [ ] fix: edit the registration page, eliminate first name last name, add "your name"
+    - [ ] fix: set phone number as optional
+    - [ ] fix: read blood group, location, phone number from the post 
+    - [ ] fix: one account can create multiple posts
+
+- Features
+    - [ ] add: sync post location with the profile location and push notification
+    - [ ] add: direct creating a post section in the welcome page which will link to home, 
+    - [ ] add: try making the post as inputs, 
+    - [ ] add: add a section health benefits of donating blood, about after care
+    - [ ] add: add a section called who can donate blood? eligibility
+    - [ ] add: donor warning on side-bar 
+    - [ ] add: add filters on second viewport (what does that mean)
+    - [ ] add: basic settings (like what ?)
+    - [ ] add: usage guideline in learn section, taking help from chatgpt.
+    
+    

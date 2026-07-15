@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Task Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 600px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .date {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        form.add-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"],
+        input[type="time"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #2f80ed;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1c63c7;
+        }
+
+        .task-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f9fafb;
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-title {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .task-time {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            margin-top: 20px;
+        }
+
+        .delete-all {
+            margin-top: 20px;
+        }
+
+        .delete-all button {
+            width: 100%;
+            background-color: #e74c3c;
+        }
+
+        .delete-all button:hover {
+            background-color: #c0392b;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Daily Task Tracker</h1>
+
+        <p class="date">Today: {{ today_date }}</p>
+
+        <form class="add-form" action="/add" method="POST">
+            <input type="text" name="task" placeholder="Enter your task" required>
+
+            <label>Start Time:</label>
+            <input type="time" name="start_time" required>
+
+            <label>End Time:</label>
+            <input type="time" name="end_time" required>
+
+            <button type="submit">Add Task</button>
+        </form>
+
+        <hr>
+
+        <h3>Today's Tasks</h3>
+
+        {% if tasks %}
+            {% for task in tasks %}
+                <div class="task-box">
+                    <div class="task-left">
+                        <form action="/complete/{{ task['_id'] }}" method="POST">
+                            <input type="checkbox" onchange="this.form.submit()">
+                        </form>
+
+                        <div>
+                            <div class="task-title">{{ task["task"] }}</div>
+                            <div class="task-time">
+                                {{ task["start_time"] }} - {{ task["end_time"] }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <form class="delete-all" action="/delete_all" method="POST">
+                <button type="submit">Delete All Today's Tasks</button>
+            </form>
+
+        {% else %}
+            <p class="empty">No tasks added yet.</p>
+        {% endif %}
+
+        <p class="note">
+            Check the checkbox when the task is done!
+        </p>
+    </div>
+
+</body>
+</html>
